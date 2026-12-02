@@ -208,7 +208,7 @@ sometimes|/ˈsʌmtaɪmz/|иногда
 never|/ˈnevə/|никогда
 always|/ˈɔːlweɪz/|всегда
 `;
-const extraWords = \`uncle|/ˈʌŋkəl/|дядя
+const extraWords = `uncle|/ˈʌŋkəl/|дядя
 aunt|/ɑːnt/|тётя
 over|/ˈəʊvə/|над
 seven|/ˈsevən/|семь
@@ -235,8 +235,8 @@ sunday|/ˈsʌndeɪ/|воскресенье
 mum|/mʌm/|мама
 dad|/dæd/|папа
 doesn't|/ˈdʌzənt/|не (does not)
-\`;
-export const presentSimpleWords:Word[]=(raw.trim()+'\\n'+extraWords.trim()).split('\n').map(line=>{const [en,ipa,ru]=line.split('|');return {en,ipa,ru};});
+`;
+export const presentSimpleWords:Word[]=(raw.trim()+'\n'+extraWords.trim()).split('\n').map(line=>{const [en,ipa,ru]=line.split('|');return {en,ipa,ru};});
 const dictionary=new Map(presentSimpleWords.map(w=>[w.en.toLowerCase(),w]));
 export type PresentTask={kind:'positive'|'negative'|'question';before:string;after:string;answer:string;options:string[];translation:string;explanation:string};
 const data: Array<[PresentTask['kind'],string,string,string,string,string]> = [
