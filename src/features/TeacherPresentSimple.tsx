@@ -208,7 +208,35 @@ sometimes|/ˈsʌmtaɪmz/|иногда
 never|/ˈnevə/|никогда
 always|/ˈɔːlweɪz/|всегда
 `;
-export const presentSimpleWords:Word[]=raw.trim().split('\n').map(line=>{const [en,ipa,ru]=line.split('|');return {en,ipa,ru};});
+const extraWords = \`uncle|/ˈʌŋkəl/|дядя
+aunt|/ɑːnt/|тётя
+over|/ˈəʊvə/|над
+seven|/ˈsevən/|семь
+nine|/naɪn/|девять
+teeth|/tiːθ/|зубы
+children|/ˈtʃɪldrən/|дети
+baby|/ˈbeɪbi/|малыш
+grandparents|/ˈɡrænpeərənts/|бабушка и дедушка
+outside|/ˌaʊtˈsaɪd/|на улице; снаружи
+ride|/raɪd/|ездить верхом; кататься
+near|/nɪə/|рядом с
+this|/ðɪs/|этот; эта; это
+today|/təˈdeɪ/|сегодня
+have|/hæv/|иметь
+winter|/ˈwɪntə/|зима
+night|/naɪt/|ночь
+fast|/fɑːst/|быстро
+coffee|/ˈkɒfi/|кофе
+english|/ˈɪŋɡlɪʃ/|английский язык
+lesson|/ˈlesən/|урок
+monday|/ˈmʌndeɪ/|понедельник
+friday|/ˈfraɪdeɪ/|пятница
+sunday|/ˈsʌndeɪ/|воскресенье
+mum|/mʌm/|мама
+dad|/dæd/|папа
+doesn't|/ˈdʌzənt/|не (does not)
+\`;
+export const presentSimpleWords:Word[]=(raw.trim()+'\\n'+extraWords.trim()).split('\n').map(line=>{const [en,ipa,ru]=line.split('|');return {en,ipa,ru};});
 const dictionary=new Map(presentSimpleWords.map(w=>[w.en.toLowerCase(),w]));
 export type PresentTask={kind:'positive'|'negative'|'question';before:string;after:string;answer:string;options:string[];translation:string;explanation:string};
 const data: Array<[PresentTask['kind'],string,string,string,string,string]> = [
