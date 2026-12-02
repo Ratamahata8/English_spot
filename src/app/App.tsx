@@ -1,3 +1,4 @@
+import { TeacherPresentSimple } from '../features/TeacherPresentSimple';
 import { TeacherTopics, TeacherPronouns } from '../features/TeacherTopics';
 import { Workbook, WorkbookRoute } from '../features/Workbook';
 import { Textbook, TextbookRoute } from '../features/Textbook';
@@ -111,6 +112,7 @@ function Shell() {
             <Route path="/parents" element={<Parent />} />
             <Route path="/teacher" element={<TeacherTopics />} />
             <Route path="/teacher/pronouns" element={<TeacherPronouns />} />
+            <Route path="/teacher/present-simple" element={<TeacherPresentSimple />} />
             <Route path="/learn" element={<Learning key={progress.lessonId} />} />
             <Route path="/learn/:lessonId" element={<LessonRoute />} />
             <Route path="/basics" element={<Basics />} />
