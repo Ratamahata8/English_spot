@@ -1,3 +1,4 @@
+import { TeacherDictation48 } from '../features/TeacherDictation48';
 import { TeacherPresentSimple } from '../features/TeacherPresentSimple';
 import { TeacherTopics, TeacherPronouns } from '../features/TeacherTopics';
 import { Workbook, WorkbookRoute } from '../features/Workbook';
@@ -113,6 +114,7 @@ function Shell() {
             <Route path="/teacher" element={<TeacherTopics />} />
             <Route path="/teacher/pronouns" element={<TeacherPronouns />} />
             <Route path="/teacher/present-simple" element={<TeacherPresentSimple />} />
+            <Route path="/teacher/dictation-48" element={<TeacherDictation48 />} />
             <Route path="/learn" element={<Learning key={progress.lessonId} />} />
             <Route path="/learn/:lessonId" element={<LessonRoute />} />
             <Route path="/basics" element={<Basics />} />

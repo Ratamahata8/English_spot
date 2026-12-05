@@ -1,3 +1,4 @@
+import { Dictation48Dictionary } from './TeacherDictation48';
 import { editionFromQuery } from '../workbook/editions';
 import { useSearchParams, Link } from 'react-router-dom';
 import { WorkbookDictionary } from './WorkbookDictionary';
@@ -11,13 +12,14 @@ import { Illustration } from '../components/Illustration';
 import { PageHeading } from '../components/PageHeading';
 export function Dictionary() {
   const [params] = useSearchParams();
-  const source = params.get('source') !== 'lessons';
+  const teacher = params.get('source') === 'teacher48';
+  const source = params.get('source') !== 'lessons' && !teacher;
   return (
     <>
       <div className="reader-controls wb-dictionary-switch">
         <Link
           className="button"
-          aria-current={!source ? 'page' : undefined}
+          aria-current={!source && !teacher ? 'page' : undefined}
           to="/dictionary?source=lessons"
         >
           Словарь моих уроков
@@ -29,8 +31,9 @@ export function Dictionary() {
         >
           Словарь сборника
         </Link>
+        <Link className="button" aria-current={teacher ? 'page' : undefined} to="/dictionary?source=teacher48">Темы от учителя · стр. 48</Link>
       </div>
-      {source ? (
+      {teacher ? <Dictation48Dictionary newOnly /> : source ? (
         <WorkbookDictionary key={params.get('edition') || params.get('form') || 'default-2026'} />
       ) : (
         <LegacyDictionary />
